@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Terraform provider for MikroTik RouterOS (`terraform-routeros/routeros`), built on
+Terraform provider for MikroTik RouterOS (`the-maldridge/routeros`), built on
 `terraform-plugin-sdk/v2`. All provider code is a single Go package in `routeros/`
 (~480 files). `main.go` only calls `plugin.Serve`.
 
@@ -128,7 +128,7 @@ and migrate old states that held the injected default (see the `add_path_out` ch
 - Commits use **Conventional Commits** with the resource as scope, e.g.
   `fix(routing_bgp_template): ...`, `docs: regenerate ...`. semantic-release
   (`.releaserc`) uses them to version and write `CHANGELOG.md`; scope `no-release`
-  skips a release. Release branches: `main` (stable), `devel` (prerelease); CI runs on
+  skips a release. Release branches: `master` (stable), `devel` (prerelease); CI runs on
   PRs to those branches.
 - Do not hand-edit `CHANGELOG.md`, `package.json` version, or
   `mikrotik_resource_drift.go`; the release process regenerates them (and runs `make docs`).

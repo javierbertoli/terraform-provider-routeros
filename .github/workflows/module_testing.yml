@@ -2,7 +2,7 @@ name: Go Client Tests
 on:
   pull_request:
     branches:
-      - 'main'
+      - 'master'
       - 'devel'
     paths:
       - 'main.go'

@@ -19,7 +19,7 @@ func main() {
 	flag.Parse()
 
 	plugin.Serve(&plugin.ServeOpts{
-		ProviderAddr: "terraform-routeros/routeros",
+		ProviderAddr: "the-maldridge/routeros",
 		ProviderFunc: routeros.NewProvider,
 		Debug:        debug,
 	})

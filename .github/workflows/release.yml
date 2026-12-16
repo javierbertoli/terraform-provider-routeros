@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - 'main'
+      - 'master'
       - 'devel'
     tags-ignore:
       - '**'
@@ -23,14 +23,17 @@ jobs:
     if: contains(github.event.head_commit.message, 'chore(release)') != true
 
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
 
       - name: Checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0 # otherwise, you will failed to push refs to dest repo
-          persist-credentials: false # otherwise, the token used is the GITHUB_TOKEN, instead of your personal token
-          token: ${{ secrets.ROUTEROS_ACTIONS }}
+          persist-credentials: false
 
       - name: Import GPG key
         id: import_gpg
@@ -53,7 +56,7 @@ jobs:
             "@semantic-release/release-notes-generator@10.0.3"
             "conventional-changelog-conventionalcommits@8.0.0"
         env:
-          GITHUB_TOKEN: ${{ secrets.ROUTEROS_ACTIONS }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
 
       - name: Set up Go
@@ -70,5 +73,4 @@ jobs:
           args: release --clean
         env:
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
-          # GitHub sets this automatically
-          GITHUB_TOKEN: ${{ secrets.ROUTEROS_ACTIONS }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

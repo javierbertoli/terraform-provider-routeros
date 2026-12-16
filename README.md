@@ -1,6 +1,6 @@
 # Terraform Provider RouterOS
 
-![module testing workflow](https://github.com/GNewbury1/terraform-provider-routeros/actions/workflows/release.yml/badge.svg?branch=main)
+![module testing workflow](https://github.com/the-maldridge/terraform-provider-routeros/actions/workflows/release.yml/badge.svg?branch=master)
 
 **Note**: In release 1.43, the resource schemas have been changed:
 * `routeros_routing_bgp_connection`
@@ -25,7 +25,7 @@ To get started with the provider, you first need to enable the REST API on your 
 terraform {
   required_providers {
     routeros = {
-      source = "terraform-routeros/routeros"
+      source = "the-maldridge/routeros"
     }
   }
 }
@@ -38,7 +38,7 @@ provider "routeros" {
 
 ```
 
-For more in-depth documentation about each of the resources and datasources, please read the [documentation on Hashicorp's Provider registry](https://registry.terraform.io/providers/terraform-routeros/routeros/latest/docs)
+For more in-depth documentation about each of the resources and datasources, please read the [documentation on Hashicorp's Provider registry](https://registry.terraform.io/providers/the-maldridge/routeros/latest/docs)
 
 ### Versions tested
 
@@ -65,7 +65,7 @@ mv main ~/.terraform.d/plugins/terraform.local/local/routeros/1.0.0/$(uname -s |
 ```hcl
 required_providers {
   routeros = {
-    source  = "terraform-routeros/routeros"
+    source  = "the-maldridge/routeros"
     version = "1.85.1"
   }
 }
@@ -85,7 +85,7 @@ required_providers {
 ```hcl
 provider_installation {
   dev_overrides {
-     "terraform-routeros/routeros" = "/path/to/your/git/clone"
+     "the-maldridge/routeros" = "/path/to/your/git/clone"
   }
 
   direct {
