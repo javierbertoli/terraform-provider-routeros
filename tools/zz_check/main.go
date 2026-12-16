@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/terraform-routeros/terraform-provider-routeros/routeros"
+	"github.com/the-maldridge/terraform-provider-routeros/routeros"
 )
 
 func load(v string) map[string]any {

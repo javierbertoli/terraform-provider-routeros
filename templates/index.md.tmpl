@@ -9,6 +9,14 @@ description: |-
 
 # RouterOS Provider
 
+This is a fork of [terraform-routeros/routeros](https://registry.terraform.io/providers/terraform-routeros/routeros/latest), made because of a lack of upstream activity.
+
+~> **This fork is developed with extensive use of agentic (AI) tooling.** Take that into account when deciding whether to use it, and review plans carefully before applying them to your routers.
+
+~> **Testing is done on real hardware running long-term (LTS) releases of RouterOS. Other RouterOS versions are not tested.**
+
+To switch from the upstream provider, change the `source` in `required_providers` to `the-maldridge/routeros`, then run `terraform state replace-provider terraform-routeros/routeros the-maldridge/routeros` and `terraform init`.
+
 To get started with the provider, you first need to enable the REST API on your router. [You can follow the Mikrotik documentation on this](https://help.mikrotik.com/docs/display/ROS/REST+API), but the gist is to create an SSL cert (in `/system/certificates`) and enable the `web-ssl` service (in `/ip/services`) which uses that certificate.
 
 

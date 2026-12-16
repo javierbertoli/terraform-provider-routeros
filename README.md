@@ -2,6 +2,27 @@
 
 ![module testing workflow](https://github.com/the-maldridge/terraform-provider-routeros/actions/workflows/release.yml/badge.svg?branch=master)
 
+## About this fork
+
+This is a fork of [terraform-routeros/terraform-provider-routeros](https://github.com/terraform-routeros/terraform-provider-routeros), made because of a lack of upstream activity.
+
+> [!IMPORTANT]
+> **This fork is developed with extensive use of agentic (AI) tooling.** Take that into account when deciding whether to use it, and review plans carefully before applying them to your routers.
+
+> [!WARNING]
+> **Testing is done on real hardware running long-term (LTS) releases of RouterOS. Other RouterOS versions are not tested.**
+
+### Switching from the upstream provider
+
+Change the `source` in `required_providers` to `the-maldridge/routeros`, then update your existing state:
+
+```shell
+terraform state replace-provider terraform-routeros/routeros the-maldridge/routeros
+terraform init
+```
+
+## Upgrading from releases before 1.43
+
 **Note**: In release 1.43, the resource schemas have been changed:
 * `routeros_routing_bgp_connection`
 * `routeros_ipv6_neighbor_discovery`
@@ -12,9 +33,9 @@ For the first two to work correctly, you must remove the resource state (`terraf
 ## Purpose
 
 This provider allows you to configure Mikrotik routers using [old API](https://help.mikrotik.com/docs/display/ROS/API) or [REST API](https://help.mikrotik.com/docs/display/ROS/REST+API), using or not using TLS.
-Compatibility testing is only performed within ROS version 7.x.
+Only RouterOS 7.x is supported; see [About this fork](#about-this-fork) for what is tested.
 
-From version 1.0.0, the provider has been rewritten by [vaerh](https://github.com/vaerh), and their [fork](https://github.com/vaerh/terraform-provider-routeros) has now been merged. This version drastically improves adding new endpoints to the provider, enabling significantly easier development. [vaerh](https://github.com/vaerh) has been added as a maintainer to this project.
+From version 1.0.0, the provider has been rewritten by [vaerh](https://github.com/vaerh), and their [fork](https://github.com/vaerh/terraform-provider-routeros) has now been merged. This version drastically improves adding new endpoints to the provider, enabling significantly easier development. [vaerh](https://github.com/vaerh) was added as a maintainer of the upstream project.
 
 _We are not affiliated in any way with Mikrotik or the development of RouterOS_
 ## Using the provider
@@ -39,10 +60,6 @@ provider "routeros" {
 ```
 
 For more in-depth documentation about each of the resources and datasources, please read the [documentation on Hashicorp's Provider registry](https://registry.terraform.io/providers/the-maldridge/routeros/latest/docs)
-
-### Versions tested
-
-- go 1.24.2 and ROS 7.12, 7.15, 7.16 (stable)
 
 ## Changelog
 
