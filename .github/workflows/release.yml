@@ -43,6 +43,12 @@ jobs:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
 
+      # make docs needs terraform on the PATH, otherwise tfplugindocs tries to download it.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+
       - name: Release
         id: release
         uses: cycjimmy/semantic-release-action@v6
