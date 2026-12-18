@@ -24,7 +24,6 @@ resource "routeros_tool_netwatch" "test" {
   * ipv6 
   * ipv6@vrf
   * ipv6-linklocal%interface
-- `name` (String) Task name.
 
 ### Optional
 
@@ -38,6 +37,7 @@ resource "routeros_tool_netwatch" "test" {
 - `http_code_max` (Number) Response in the range [http-code-min , http-code-max] is a probe pass/OK; outside - a probe fail. See [mozilla-http-status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) or [rfc7231](https://datatracker.ietf.org/doc/html/rfc7231#section-6).
 - `http_code_min` (Number) OK/fail criteria for HTTP response code.
 - `interval` (String) The time interval between probe tests.
+- `name` (String) Task name. RouterOS versions before the one that added netwatch names do not report it.
 - `packet_count` (Number) Total count of ICMP packets to send out within a single test.
 - `packet_interval` (String) The time between ICMP-request packet send.
 - `packet_size` (Number) The total size of the IP ICMP packet.

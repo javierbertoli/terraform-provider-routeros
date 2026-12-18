@@ -1,3 +1,31 @@
+## [1.100.0-devel.1](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.99.1...v1.100.0-devel.1) (2026-12-18)
+
+### Features
+
+* Add routeros_routing_id resource with schema and example usage ([d8d90b5](https://github.com/the-maldridge/terraform-provider-routeros/commit/d8d90b53c3cbfb5c339d0d1431f3fb1befb81d5d))
+* add stable RouterOS schema fields ([05ca8aa](https://github.com/the-maldridge/terraform-provider-routeros/commit/05ca8aa392a36b8ae402a5b9f02326381768186d))
+* Implement resource_interface_l2tp_server ([decbbd5](https://github.com/the-maldridge/terraform-provider-routeros/commit/decbbd5f450320b6357d9dd4c59cff4893370184)), closes [#952](https://github.com/the-maldridge/terraform-provider-routeros/issues/952)
+* migrate MLAG management to bridge attributes ([f2bb27c](https://github.com/the-maldridge/terraform-provider-routeros/commit/f2bb27c433658d93a5b9eed03735655658c7ad03))
+
+### Bug Fixes
+
+* accept 5.5Mbps in wireless b rates, make netwatch name optional ([1675beb](https://github.com/the-maldridge/terraform-provider-routeros/commit/1675beb985724e23b65a866ab5dbd3eb6f046186))
+* Add attributes to ipv6_address and ip_ssh_server [7.21] ([5698c77](https://github.com/the-maldridge/terraform-provider-routeros/commit/5698c77e97555ebe3f29cbcec304f178738d2e35)), closes [#935](https://github.com/the-maldridge/terraform-provider-routeros/issues/935)
+* always-allow-password-login rename [7.21] ([bc06c3f](https://github.com/the-maldridge/terraform-provider-routeros/commit/bc06c3f227fc13795c2c480458222044ef7f9bfd))
+* **container:** read running state from the running field, not status ([920f926](https://github.com/the-maldridge/terraform-provider-routeros/commit/920f92617387eebbd2d84eefb843c9b6cf5a27ad)), closes [#1015](https://github.com/the-maldridge/terraform-provider-routeros/issues/1015)
+* Fix continual +/32 diffs, where ROS reads back without ([aed2eb4](https://github.com/the-maldridge/terraform-provider-routeros/commit/aed2eb4a917284118728ffe74cd690eea260da5c)), closes [#916](https://github.com/the-maldridge/terraform-provider-routeros/issues/916)
+* ignore noisy logging action fields ([55669f7](https://github.com/the-maldridge/terraform-provider-routeros/commit/55669f726133ba9a3dbe9ebe966964ba04f17437))
+* **interface_ethernet_switch_port:** Add the hw offloading attribute ([2892320](https://github.com/the-maldridge/terraform-provider-routeros/commit/2892320bf1748319b1b810cfc928f488b353d836)), closes [#895](https://github.com/the-maldridge/terraform-provider-routeros/issues/895)
+* **queue_tree:** Fix the resource "routeros_queue_tree" crashes when refreshing state ([15869a0](https://github.com/the-maldridge/terraform-provider-routeros/commit/15869a040a5d4327beebedd4045b05bb1164bc36)), closes [#925](https://github.com/the-maldridge/terraform-provider-routeros/issues/925)
+* **routing_bgp_connection:** stop sending removed add-path-out parameter ([2ef543c](https://github.com/the-maldridge/terraform-provider-routeros/commit/2ef543cc76db524c9ca97421e6a7c0e1578bbb37))
+* **routing_bgp_connections:** Unable to unset bgp connection keepalive time ([d2d3a82](https://github.com/the-maldridge/terraform-provider-routeros/commit/d2d3a8260c9e4070bde01fa76c73cec67a9c8cce)), closes [#904](https://github.com/the-maldridge/terraform-provider-routeros/issues/904)
+* **routing_bgp_template:** stop sending removed add-path-out parameter ([e444146](https://github.com/the-maldridge/terraform-provider-routeros/commit/e4441468fd2ab02a387eab7063cc8eaf2d493c2d))
+* **serialize:** send only configured keys of map attributes ([3154336](https://github.com/the-maldridge/terraform-provider-routeros/commit/3154336351f008fd2611c71a0792c91368a9a791))
+* **system_routerboard:** Field 'disable_pci' not found in the schema (7.20.6) ([45a8f99](https://github.com/the-maldridge/terraform-provider-routeros/commit/45a8f992756356d45206682d442a4d5fc8d18d06)), closes [#902](https://github.com/the-maldridge/terraform-provider-routeros/issues/902)
+* **tool_sniffer:** routeros_tool_sniffer filter_ip_address field must support CIDR ([9d57561](https://github.com/the-maldridge/terraform-provider-routeros/commit/9d57561c0cbfddeb7196661636478592f4329bcc)), closes [#938](https://github.com/the-maldridge/terraform-provider-routeros/issues/938)
+* **traffic_flow:** Add the missing `enable` attribute ([e97e918](https://github.com/the-maldridge/terraform-provider-routeros/commit/e97e9187fbdab147a8602313f6b39f8146af7993)), closes [#890](https://github.com/the-maldridge/terraform-provider-routeros/issues/890)
+* **wifi_security:** mark passphrase as sensitive ([55cefcd](https://github.com/the-maldridge/terraform-provider-routeros/commit/55cefcdbc455cebb683711565a25cb2a635fd8a5))
+
 ## [1.99.1](https://github.com/terraform-routeros/terraform-provider-routeros/compare/v1.99.0...v1.99.1) (2026-03-08)
 
 ### Bug Fixes
