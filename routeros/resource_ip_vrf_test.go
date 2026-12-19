@@ -35,10 +35,14 @@ func TestAccIpVrfTest_basic(t *testing.T) {
 
 func testAccIpVrfConfig() string {
 	return providerConfig + `
+resource "routeros_interface_bridge" "test_vrf_bridge" {
+	name = "vrf_test_br"
+}
+
 resource "routeros_ip_vrf" "test_vrf_a" {
-	disabled 	= true
-	name 		= "vrf_1"
-	interfaces 	= ["lo"]
+	disabled   = true
+	name       = "vrf_1"
+	interfaces = [routeros_interface_bridge.test_vrf_bridge.name]
 }
 `
 }
