@@ -15,8 +15,8 @@ resource "routeros_ip_ssh_server" "test" {
 
 ### Optional
 
-- `allow_none_crypto` (Boolean) Whether to allow connection if cryptographic algorithms are set to none.
-- `always_allow_password_login` (Boolean) Whether to allow password login at the same time when public key authorization is configured for a user.
+- `allow_none_crypto` (Boolean, Deprecated) Whether to allow connection if cryptographic algorithms are set to none. The parameter is not available in RouterOS v7.22 and later and is only sent to the router when explicitly configured.
+- `always_allow_password_login` (Boolean, Deprecated) Whether to allow password login at the same time when public key authorization is configured for a user. The parameter is not available in RouterOS v7.22 and later and is only sent to the router when explicitly configured.
 - `ciphers` (String) Allow to configure SSH ciphers.
 - `forwarding_enabled` (String) Allows to control which SSH forwarding method to allow:
   * no - SSH forwarding is disabled;

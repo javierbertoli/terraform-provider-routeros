@@ -1,3 +1,10 @@
+## [1.100.1-devel.1](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.0...v1.100.1-devel.1) (2026-12-19)
+
+### Bug Fixes
+
+* **no-release:** adapt tests and schemas to RouterOS version drift ([3c1aec9](https://github.com/the-maldridge/terraform-provider-routeros/commit/3c1aec968ae5817193f8585175cd2814c63af484))
+* **routing_ospf_interface:** do not send passive unless configured ([310b262](https://github.com/the-maldridge/terraform-provider-routeros/commit/310b2624ebeb02d13cc9049fd4e030c64d036e92))
+
 ## [1.100.0](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.99.1...v1.100.0) (2026-12-16)
 
 ### Features
