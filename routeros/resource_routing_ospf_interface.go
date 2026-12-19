@@ -112,7 +112,6 @@ func ResourceRoutingOspfInterface() *schema.Resource {
 		"passive": {
 			Type:     schema.TypeBool,
 			Optional: true,
-			Default:  false,
 			Description: "If enabled, then do not send or receive OSPF traffic on this interface. Available in " +
 				"RouterOS starting from version 7.24. <em>The correct value of this attribute may not be displayed " +
 				"in Winbox. Please check the parameters in the console!</em>",
