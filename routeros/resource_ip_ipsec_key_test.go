@@ -10,6 +10,13 @@ import (
 const testIpIpsecKey = "routeros_ip_ipsec_key.test"
 
 func TestAccIpIpsecKeyTest_basic(t *testing.T) {
+	// RouterOS 7.22 removed the generate-key command this resource depends on,
+	// and 7.24 removed the /ip/ipsec/key menu entirely.
+	if !testCheckMaxVersion(t, "7.21") {
+		t.Logf("Test skipped, the maximum supported version is 7.21")
+		return
+	}
+
 	// t.Parallel()
 	for _, name := range testNames {
 		t.Run(name, func(t *testing.T) {

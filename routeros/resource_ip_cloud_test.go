@@ -56,22 +56,22 @@ func testAccIpCloudConfig(n int) string {
 	var conf = []string{
 		`
 resource "routeros_ip_cloud" "test" {
-  ddns_enabled         = true
+  ddns_enabled         = "true"
   ddns_update_interval = "none"
 }`,
 		`
 resource "routeros_ip_cloud" "test" {
-  ddns_enabled         = true
+  ddns_enabled         = "true"
   ddns_update_interval = "15m"
 }`,
 		`
 resource "routeros_ip_cloud" "test" {
-  ddns_enabled         = true
+  ddns_enabled         = "true"
   ddns_update_interval = "600"
 }`,
 		`
 resource "routeros_ip_cloud" "test" {
-  ddns_enabled = true
+  ddns_enabled = "true"
 }`,
 	}
 	return providerConfig + conf[n]

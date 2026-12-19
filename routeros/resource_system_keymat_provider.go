@@ -1,6 +1,8 @@
 package routeros
 
 import (
+	"strings"
+
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
@@ -49,6 +51,11 @@ func ResourceSystemKeymatProvider() *schema.Resource {
 			Optional:    true,
 			Sensitive:   true,
 			Description: "A hexadecimal string value used as the input keying material for the HKDF key derivation.",
+			// RouterOS stores and returns the secret uppercased, so the
+			// comparison has to ignore case.
+			DiffSuppressFunc: func(k, old, new string, d *schema.ResourceData) bool {
+				return strings.EqualFold(old, new)
+			},
 		},
 		"key_size": {
 			Type:         schema.TypeInt,
@@ -65,6 +72,7 @@ func ResourceSystemKeymatProvider() *schema.Resource {
 		"qkd_cache_size": {
 			Type:        schema.TypeInt,
 			Optional:    true,
+			Computed:    true,
 			Description: "The number of unused keys to keep in cache.",
 		},
 		"qkd_cache_state": {
@@ -75,6 +83,7 @@ func ResourceSystemKeymatProvider() *schema.Resource {
 		"qkd_certificate": {
 			Type:     schema.TypeString,
 			Optional: true,
+			Computed: true,
 			Description: "The certificate used to authenticate against the KME device, this also specifies your " +
 				"SAE ID.",
 			ValidateFunc: validation.StringInSlice([]string{"none"}, false),

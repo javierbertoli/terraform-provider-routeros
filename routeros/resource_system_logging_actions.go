@@ -33,10 +33,11 @@ func ResourceSystemLoggingAction() *schema.Resource {
 		MetaSkipFields:   PropSkipFields("add_topics_string", "script"),
 
 		"bsd_syslog": {
-			Type:        schema.TypeBool,
-			Optional:    true,
-			Description: `Whether to use bsd-syslog as defined in RFC 3164.`,
-			Deprecated:  DeprecatedInfo("7.18"),
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      `Whether to use bsd-syslog as defined in RFC 3164.`,
+			Deprecated:       DeprecatedInfo("7.18"),
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		"cef_event_delimiter": {
 			Type:             schema.TypeString,

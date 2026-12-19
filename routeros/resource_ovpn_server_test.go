@@ -16,6 +16,14 @@ func TestAccOpenVPNServerTest_basic(t *testing.T) {
 		return
 	}
 
+	// RouterOS 7.22 removed the enabled parameter from the OVPN server menu and
+	// 7.24 turned the server settings into a named list; this resource models
+	// the pre-7.22 singleton.
+	if !testCheckMaxVersion(t, "7.21") {
+		t.Logf("Test skipped, the maximum supported version is 7.21")
+		return
+	}
+
 	for _, name := range testNames {
 		t.Run(name, func(t *testing.T) {
 			resource.Test(t, resource.TestCase{

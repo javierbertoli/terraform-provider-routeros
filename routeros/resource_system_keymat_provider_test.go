@@ -50,7 +50,7 @@ resource "routeros_system_keymat_provider" "test" {
   type        = "hkdf"
   key_size    = 128
   hkdf_hash   = "sha256"
-  hkdf_secret = "00112233445566778899aabbccddeeff"
+  hkdf_secret = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
 }
 `, providerConfig)
 }

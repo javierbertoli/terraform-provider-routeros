@@ -29,6 +29,9 @@ func TestAccSystemCertificatesTest_import(t *testing.T) {
 				Steps: []resource.TestStep{
 					{
 						Config: testAccSystemCertificatesImportConfig(),
+						// RouterOS 7.22 and later delete the source files during
+						// certificate import, so the post-refresh plan recreates them.
+						ExpectNonEmptyPlan: testCheckMinVersion(t, "7.22"),
 						Check: resource.ComposeTestCheckFunc(
 							testResourcePrimaryInstanceId(testSystemCertificatesImportAddress),
 							// external_crt

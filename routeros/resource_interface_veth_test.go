@@ -9,6 +9,12 @@ import (
 const testInterfaceVethAddress = "routeros_interface_veth.test"
 
 func TestAccInterfaceVethTest_basic(t *testing.T) {
+	// RouterOS 7.22 removed the /interface/veth menu.
+	if !testCheckMaxVersion(t, "7.21") {
+		t.Logf("Test skipped, the maximum supported version is 7.21")
+		return
+	}
+
 	for _, name := range testNames {
 		t.Run(name, func(t *testing.T) {
 			resource.Test(t, resource.TestCase{

@@ -1,6 +1,8 @@
 package routeros
 
 import (
+	"strings"
+
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
@@ -45,6 +47,20 @@ func ResourceIpCloud() *schema.Resource {
 				"DDNS record for this device and send a response to the device. Every minute the IP/Cloud " +
 				"service on the router will check if WAN IP address matches the one sent to MikroTik's " +
 				"Cloud server and will send encrypted update to cloud server if IP address changes.",
+			// RouterOS 7.22 and later report this setting as yes/no while older
+			// versions use true/false, so compare normalized values.
+			DiffSuppressFunc: func(k, old, new string, d *schema.ResourceData) bool {
+				normalize := func(v string) string {
+					switch strings.ToLower(v) {
+					case "yes", "true":
+						return "true"
+					case "no", "false":
+						return "false"
+					}
+					return v
+				}
+				return normalize(old) == normalize(new)
+			},
 		},
 		"ddns_update_interval": {
 			Type:     schema.TypeString,

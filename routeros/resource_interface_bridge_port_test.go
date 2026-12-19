@@ -40,7 +40,8 @@ resource "routeros_interface_bridge_port" "test_port" {
 	interface = "ether1"
 	pvid 	  = 200
 	disabled  = true
-	priority  = "80"
+	# RouterOS 7.24 rejects decimal priority values, the wire format is hexadecimal.
+	priority  = "0x50"
   }
 
 `
