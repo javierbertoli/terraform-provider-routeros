@@ -144,3 +144,6 @@ and migrate old states that held the injected default (see the `add_path_out` ch
 - One test file name contains a space: `routeros/resource_interface_bridge_mlag _test.go`.
   Quote paths in shell commands.
 - Some resource descriptions carry a `> [!WARNING]` notice (e.g. BGP); keep it when editing.
+- **Never `git push`** (any remote, any branch, including force-pushes) **without the
+  user's explicit per-action authorization**. Authorization for one push never carries
+  over to the next one.
