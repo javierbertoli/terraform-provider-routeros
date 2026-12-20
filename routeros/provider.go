@@ -101,6 +101,13 @@ func Provider() *schema.Provider {
 				Description: "RouterOS version for which resource schemes will be adapted. The version obtained from " +
 					"MikroTik will be used if not specified (env: ROS_VERSION).",
 			},
+			"api_timeout": {
+				Type:         schema.TypeInt,
+				Optional:     true,
+				Default:      300,
+				Description:  "Seconds to wait for a reply from the API transport",
+				ValidateFunc: validation.IntAtLeast(5),
+			},
 			"rest_timeout": {
 				Type:         schema.TypeInt,
 				Optional:     true,

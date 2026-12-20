@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/hex"
+	"errors"
 	"net/http"
 	"net/url"
 	"os"
@@ -126,16 +127,25 @@ func NewClient(ctx context.Context, d *schema.ResourceData) (interface{}, diag.D
 			Username:  d.Get("username").(string),
 			Password:  d.Get("password").(string),
 			Transport: TransportAPI,
+			timeout:   time.Duration(d.Get("api_timeout").(int)) * time.Second,
 			extra: &ExtraParams{
 				SuppressSysODelWarn: d.Get("suppress_syso_del_warn").(bool),
 			},
 		}
 
-		if useTLS {
-			api.Client, err = routeros.DialTLS(api.HostURL, api.Username, api.Password, &tlsConf)
-		} else {
-			api.Client, err = routeros.Dial(api.HostURL, api.Username, api.Password)
+		var client *routeros.Client
+		err = withTimeout(api.timeout, func() (err error) {
+			if useTLS {
+				client, err = routeros.DialTLS(api.HostURL, api.Username, api.Password, &tlsConf)
+			} else {
+				client, err = routeros.Dial(api.HostURL, api.Username, api.Password)
+			}
+			return
+		})
+		if errors.Is(err, errApiTimeout) {
+			return nil, diag.Errorf("%v: could not log in to %v within %v", err, api.HostURL, api.timeout)
 		}
+		api.Client = client
 		if err != nil {
 			return nil, diag.FromErr(err)
 		}

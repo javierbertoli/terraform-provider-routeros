@@ -70,6 +70,7 @@ resource "routeros_interface_gre" "gre_hq" {
 
 ### Optional
 
+- `api_timeout` (Number) Seconds to wait for a reply from the API transport
 - `ca_certificate` (String) Path to MikroTik's certificate authority file (env: ROS_CA_CERTIFICATE | MIKROTIK_CA_CERTIFICATE).
 - `insecure` (Boolean) Whether to verify the SSL certificate or not (env: ROS_INSECURE | MIKROTIK_INSECURE).
 - `password` (String, Sensitive) Password for the MikroTik user (env: ROS_PASSWORD | MIKROTIK_PASSWORD).
