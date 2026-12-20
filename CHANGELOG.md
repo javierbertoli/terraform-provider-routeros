@@ -1,3 +1,9 @@
+## [1.100.1-devel.3](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.2...v1.100.1-devel.3) (2026-12-20)
+
+### Bug Fixes
+
+* **api_client:** do not lose replies or wait for them forever ([4d42717](https://github.com/the-maldridge/terraform-provider-routeros/commit/4d42717269fc0f592a309cab859d75ba48a28774))
+
 ## [1.100.1-devel.2](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.1...v1.100.1-devel.2) (2026-12-20)
 
 ### Bug Fixes
