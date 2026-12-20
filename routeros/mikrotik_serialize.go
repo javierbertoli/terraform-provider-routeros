@@ -113,6 +113,13 @@ func ListToString(v any) (res string) {
 	return
 }
 
+// isReportedPortState is true for values that describe the running state rather than the
+// configuration. While IGMP snooping is enabled, RouterOS 7.25 reports the multicast-router
+// of a bridge port as true/false, which it does not accept back.
+func isReportedPortState(path, name, value string) bool {
+	return path == "/interface/bridge/port" && name == "multicast-router" && (value == "true" || value == "false")
+}
+
 // TerraformResourceDataToMikrotik Marshal Mikrotik resource from TF resource schema.
 func TerraformResourceDataToMikrotik(s map[string]*schema.Schema, d *schema.ResourceData) (MikrotikItem, *MikrotikItemMetadata) {
 	item := MikrotikItem{}
@@ -422,6 +429,10 @@ func MikrotikResourceDataToTerraform(item MikrotikItem, s map[string]*schema.Sch
 		}
 
 		if _, ok := dropByValue[mikrotikValue]; ok {
+			continue
+		}
+
+		if isReportedPortState(s[MetaResourcePath].Default.(string), mikrotikKebabName, mikrotikValue) {
 			continue
 		}
 

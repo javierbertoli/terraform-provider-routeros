@@ -271,3 +271,15 @@ func Test_configuredMapKeys(t *testing.T) {
 		})
 	}
 }
+
+func Test_isReportedPortState(t *testing.T) {
+	if !isReportedPortState("/interface/bridge/port", "multicast-router", "false") {
+		t.Error("the reported state of a bridge port must be ignored")
+	}
+	if isReportedPortState("/interface/bridge/port", "multicast-router", "permanent") {
+		t.Error("the configured mode of a bridge port must be kept")
+	}
+	if isReportedPortState("/interface/bridge", "multicast-router", "false") {
+		t.Error("other resources must not be affected")
+	}
+}
