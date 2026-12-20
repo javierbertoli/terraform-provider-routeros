@@ -1,3 +1,14 @@
+## [1.100.1-devel.2](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.1...v1.100.1-devel.2) (2026-12-20)
+
+### Bug Fixes
+
+* **interface_bridge_port:** ignore reported multicast-router state ([5ddebb1](https://github.com/the-maldridge/terraform-provider-routeros/commit/5ddebb16cda7913be0379948e96cd6303d127b55))
+* **ipv6_dhcp_client:** make dhcp_options computed ([d73efb5](https://github.com/the-maldridge/terraform-provider-routeros/commit/d73efb5e8cfb60516206bbbf2fb0ee9c03bdbffb))
+* **no-release:** add info field to system_user_sshkeys ([cb4d604](https://github.com/the-maldridge/terraform-provider-routeros/commit/cb4d6043ca6cce464337ad9b8f848f8ebfbf2f54)), closes [#2](https://github.com/the-maldridge/terraform-provider-routeros/issues/2)
+* **no-release:** AGENTS.md: bar autonomous pushes ([1216aaf](https://github.com/the-maldridge/terraform-provider-routeros/commit/1216aafc3557f1e79389f13361477b53499b69da))
+* **no-release:** drop pinned-time step from system clock test ([faa2011](https://github.com/the-maldridge/terraform-provider-routeros/commit/faa2011004c5e4bd9db8e5e809170dafa87fc56b))
+* **no-release:** use a test-created bridge as the ip_vrf member ([33598a5](https://github.com/the-maldridge/terraform-provider-routeros/commit/33598a584c37514c8cceca35726c58af70e50be5))
+
 ## [1.100.1-devel.1](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.0...v1.100.1-devel.1) (2026-12-19)
 
 ### Bug Fixes
