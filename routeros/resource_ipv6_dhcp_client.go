@@ -94,6 +94,7 @@ func ResourceIPv6DhcpClient() *schema.Resource {
 		"dhcp_options": {
 			Type:        schema.TypeSet,
 			Optional:    true,
+			Computed:    true,
 			Description: "Options that are sent to the DHCP server.",
 			Elem: &schema.Schema{
 				Type: schema.TypeString,
