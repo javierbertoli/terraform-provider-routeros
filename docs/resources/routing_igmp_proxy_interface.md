@@ -23,6 +23,10 @@ resource "routeros_routing_igmp_proxy_interface" "test" {
 - `alternative_subnets` (Set of String) By default, only packets from directly attached subnets are accepted. This parameter can be used to specify a list of alternative valid packet source subnets, both for data or IGMP packets. Has an effect only on the upstream interface. Should be used when the source of multicast data often is in a different IP network.
 - `comment` (String)
 - `disabled` (Boolean)
+- `last_member_query_interval` (String) Interval between the group-specific queries sent after a leave message. Available in RouterOS starting from version 7.25.
+- `query_interval` (String) Interval between general membership queries. Available in RouterOS starting from version 7.25.
+- `query_response_interval` (String) Time in which hosts must answer a membership query. Available in RouterOS starting from version 7.25.
+- `robustness` (Number) Number of retransmissions tolerated on lossy links. Available in RouterOS starting from version 7.25.
 - `threshold` (Number) Minimal TTL. Packets received with a lower TTL value are ignored.
 - `upstream` (Boolean) The interface is called `upstream` if it's in the direction of the root of the multicast tree. An IGMP forwarding router must have exactly one upstream interface configured. The upstream interface is used to send out IGMP membership requests.
 

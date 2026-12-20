@@ -429,6 +429,13 @@ func ResourceInterfaceBridgePort() *schema.Resource {
 				"This property only has effect when dhcp-snooping is set to yes.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"trusted_arp": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether to trust ARP packets received on this port. This property only has effect when arp-inspection is set to yes on the bridge. Available in RouterOS starting from version 7.25.",
+			Computed:         true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"trusted_dhcpv6": {
 			Type:     schema.TypeBool,
 			Optional: true,

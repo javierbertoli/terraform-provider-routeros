@@ -57,6 +57,11 @@ func ResourceIpSSHServer() *schema.Resource {
 			ValidateFunc:     validation.StringInSlice([]string{"both", "local", "no", "remote"}, false),
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"host_key_fingerprint": {
+			Type:        schema.TypeString,
+			Computed:    true,
+			Description: "Fingerprint of the router host key. Available in RouterOS starting from version 7.25.",
+		},
 		"host_key_size": {
 			Type:             schema.TypeInt,
 			Optional:         true,
@@ -69,6 +74,18 @@ func ResourceIpSSHServer() *schema.Resource {
 			Optional:         true,
 			Description:      "Select host key type.",
 			ValidateFunc:     validation.StringInSlice([]string{"rsa", "ed25519"}, false),
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"known_hosts_trusted_subnets": {
+			Type:        schema.TypeSet,
+			Optional:    true,
+			Description: "Subnets whose host keys are trusted by the SSH client. Available in RouterOS starting from version 7.25.",
+			Elem:        &schema.Schema{Type: schema.TypeString},
+		},
+		"known_hosts_validation": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether the SSH client verifies host keys. Available in RouterOS starting from version 7.25.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
 		"publickey_authentication_options": {

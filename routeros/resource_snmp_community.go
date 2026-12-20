@@ -50,15 +50,22 @@ func ResourceSNMPCommunity() *schema.Resource {
 			Description: "Password used to authenticate the connection to the server (SNMPv3).",
 		},
 		"authentication_protocol": {
-			Type:         schema.TypeString,
-			Optional:     true,
-			Default:      "MD5",
-			Description:  "The protocol used for authentication (SNMPv3).",
-			ValidateFunc: validation.StringInSlice([]string{"MD5", "SHA1"}, false),
+			Type:     schema.TypeString,
+			Optional: true,
+			Default:  "MD5",
+			Description: "The protocol used for authentication (SNMPv3). The SHA-2 protocols are available in RouterOS " +
+				"starting from version 7.25.",
+			ValidateFunc: validation.StringInSlice([]string{"MD5", "SHA1", "SHA256", "SHA384", "SHA512"}, false),
 		},
 		KeyComment:  PropCommentRw,
 		KeyDefault:  PropDefaultRo,
 		KeyDisabled: PropDisabledRw,
+		"denied_oids": {
+			Type:        schema.TypeSet,
+			Optional:    true,
+			Description: "OIDs that this community is not allowed to access. Available in RouterOS starting from version 7.25.",
+			Elem:        &schema.Schema{Type: schema.TypeString},
+		},
 		"encryption_password": {
 			Type:        schema.TypeString,
 			Optional:    true,

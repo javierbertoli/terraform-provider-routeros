@@ -7,13 +7,22 @@ import (
 // ResourceInterfaceVlan https://help.mikrotik.com/docs/spaces/ROS/pages/88014957/VLAN
 func ResourceInterfaceVlan() *schema.Resource {
 	resSchema := map[string]*schema.Schema{
-		MetaResourcePath: PropResourcePath("/interface/vlan"),
-		MetaId:           PropId(Id),
+		MetaResourcePath:   PropResourcePath("/interface/vlan"),
+		MetaSetUnsetFields: PropSetUnsetFields("forced_mac_address"),
+		MetaId:             PropId(Id),
 
-		KeyArp:                     PropArpRw,
-		KeyArpTimeout:              PropArpTimeoutRw,
-		KeyComment:                 PropCommentRw,
-		KeyDisabled:                PropDisabledRw,
+		KeyArp:        PropArpRw,
+		KeyArpAccept:  PropArpAcceptRw(),
+		KeyArpTimeout: PropArpTimeoutRw,
+		KeyComment:    PropCommentRw,
+		KeyDisabled:   PropDisabledRw,
+		"forced_mac_address": {
+			Type:     schema.TypeString,
+			Optional: true,
+			Description: "Static MAC address to use instead of the one of the parent interface." +
+				" Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: MacAddressEqual,
+		},
 		KeyInterface:               PropInterfaceRw,
 		KeyL2Mtu:                   PropL2MtuRo,
 		KeyLoopProtect:             PropLoopProtectRw,

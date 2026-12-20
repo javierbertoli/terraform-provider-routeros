@@ -44,10 +44,33 @@ func ResourceRoutingIgmpProxyInterface() *schema.Resource {
 		KeyDisabled:  PropDisabledRw,
 		KeyInactive:  PropInactiveRo,
 		KeyInterface: PropInterfaceRw,
+		"last_member_query_interval": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Description:      "Interval between the group-specific queries sent after a leave message. Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: TimeEqual,
+		},
 		"querier": {
 			Type:        schema.TypeBool,
 			Computed:    true,
 			Description: "Whether the router is the IGMP querier on this interface.",
+		},
+		"query_interval": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Description:      "Interval between general membership queries. Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: TimeEqual,
+		},
+		"query_response_interval": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Description:      "Time in which hosts must answer a membership query. Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: TimeEqual,
+		},
+		"robustness": {
+			Type:        schema.TypeInt,
+			Optional:    true,
+			Description: "Number of retransmissions tolerated on lossy links. Available in RouterOS starting from version 7.25.",
 		},
 		"source_ip_address": {
 			Type:        schema.TypeString,

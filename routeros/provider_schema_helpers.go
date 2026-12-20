@@ -28,6 +28,7 @@ const (
 	KeyActualMtu               = "actual_mtu"
 	KeyAllowFastPath           = "allow_fast_path"
 	KeyArp                     = "arp"
+	KeyArpAccept               = "arp_accept"
 	KeyArpTimeout              = "arp_timeout"
 	KeyClampTcpMss             = "clamp_tcp_mss"
 	KeyComment                 = "comment"
@@ -495,6 +496,17 @@ var (
 		DiffSuppressFunc: AlwaysPresentNotUserProvided,
 	}
 )
+
+// PropArpAcceptRw arp-accept of interfaces with a MAC address.
+func PropArpAcceptRw() *schema.Schema {
+	return &schema.Schema{
+		Type:     schema.TypeBool,
+		Optional: true,
+		Computed: true,
+		Description: "Whether to accept unsolicited ARP packets and add new entries to the ARP table from them." +
+			" Available in RouterOS starting from version 7.25.",
+	}
+}
 
 // PropMtuRw MTU value can be integer or 'auto'.
 func PropMtuRw() *schema.Schema {

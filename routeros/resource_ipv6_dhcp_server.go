@@ -31,6 +31,21 @@ func ResourceIpv6DhcpServer() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/ipv6/dhcp-server"),
 		MetaId:           PropId(Id),
 
+		"add_dns_entries": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether to add static DNS entries for the hostnames of the DHCPv6 clients. Available in RouterOS starting from version 7.25.",
+			Computed:         true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"add_dns_entries_suffix": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Description:      "Domain suffix appended to the client hostnames when adding DNS entries. Available in RouterOS starting from version 7.25.",
+			Computed:         true,
+			ValidateFunc:     validation.StringLenBetween(1, 64),
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"address_pool": {
 			Type:     schema.TypeString,
 			Optional: true,

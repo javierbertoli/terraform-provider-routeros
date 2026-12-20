@@ -38,6 +38,12 @@ func ResourceInterfaceBridge() *schema.Resource {
 		},
 		KeyArp:        PropArpRw,
 		KeyArpTimeout: PropArpTimeoutRw,
+		"arp_inspection": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether to enable dynamic ARP inspection, which validates ARP packets on untrusted ports (see `trusted_arp` of the bridge port). Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"auto_mac": {
 			Type:     schema.TypeBool,
 			Optional: true,
@@ -154,13 +160,20 @@ func ResourceInterfaceBridge() *schema.Resource {
 			RequiredWith:     []string{"vlan_filtering"},
 		},
 		KeyL2Mtu: PropL2MtuRo,
+		"ip_source_guard": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether to enable IP source guard, which drops traffic with unknown source addresses on untrusted ports. Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"last_member_interval": {
 			Type:     schema.TypeString,
 			Optional: true,
 			Computed: true,
 			Description: "If a port has fast-leave set to no and a bridge port receives a IGMP Leave message, " +
 				"then a IGMP Snooping enabled bridge will send a IGMP query to make sure that no devices has " +
-				"subscribed to a certain multicast stream on a bridge port.",
+				"subscribed to a certain multicast stream on a bridge port. RouterOS 7.25 renamed the parameter to " +
+				"`last-member-query-interval`, which the provider handles automatically.",
 			DiffSuppressFunc: TimeEqual,
 			RequiredWith:     []string{"igmp_snooping"},
 		},
@@ -262,6 +275,19 @@ func ResourceInterfaceBridge() *schema.Resource {
 			Computed:         true,
 			Description:      "Bridge-level MLAG heartbeat interval. Available in RouterOS starting from version 7.22.",
 			DiffSuppressFunc: TimeEqual,
+		},
+		"mlag_init_delay": {
+			Type:             schema.TypeString,
+			Optional:         true,
+			Description:      "Bridge-level MLAG initialization delay, 1m..1h. Available in RouterOS starting from version 7.25.",
+			Computed:         true,
+			DiffSuppressFunc: TimeEqual,
+		},
+		"mlag_lacp_fallback": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Description: "Bridge-level MLAG LACP fallback. Available in RouterOS starting from version 7.25.",
+			Computed:    true,
 		},
 		"mlag_peer_port": {
 			Type:        schema.TypeString,
@@ -398,7 +424,7 @@ func ResourceInterfaceBridge() *schema.Resource {
 	}
 
 	validateBridgeMlag := func(d *schema.ResourceData) diag.Diagnostics {
-		for _, field := range []string{"mlag_heartbeat", "mlag_peer_port", "mlag_priority"} {
+		for _, field := range []string{"mlag_heartbeat", "mlag_init_delay", "mlag_lacp_fallback", "mlag_peer_port", "mlag_priority"} {
 			if !d.GetRawConfig().GetAttr(field).IsNull() {
 				atLeast722, err := routerOSVersionAtLeast("7.22")
 				if err != nil {

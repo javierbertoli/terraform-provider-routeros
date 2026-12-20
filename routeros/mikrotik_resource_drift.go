@@ -13,5 +13,6 @@ func init() {
     driftAttributeSlice.Add("7.20", "/container/envs", "name", "list")
     driftAttributeSlice.Add("7.20", "/interface/vxlan", "vrf", "vtep-vrf")
     driftAttributeSlice.Add("7.21", "/ip/ssh", "always-allow-password-login", "password-authentication")
+    driftAttributeSlice.Add("7.25", "/interface/bridge", "last_member_interval", "last-member-query-interval")
     driftAttributeSlice.SortDesc()
 }

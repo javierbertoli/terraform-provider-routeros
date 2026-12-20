@@ -27,6 +27,11 @@ func ResourceRoutingBgpInstance() *schema.Resource {
 				"The parameter is also used to set up the BGP confederation, in the following format: confederation_as/as. " +
 				"For example, if your AS is 34 and your confederation AS is 43, then as configuration should be as=43/34.",
 		},
+		"always_compare_med": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Description: "Whether to compare the MED attribute of routes received from different autonomous systems. Available in RouterOS starting from version 7.25.",
+		},
 		"cluster_id": {
 			Type:     schema.TypeString,
 			Optional: true,

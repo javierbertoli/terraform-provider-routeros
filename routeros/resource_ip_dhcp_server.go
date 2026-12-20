@@ -125,6 +125,12 @@ func ResourceDhcpServer() *schema.Resource {
 		},
 		KeyInterface: PropInterfaceRw,
 		KeyInvalid:   PropInvalidRo,
+		"ipv6_only_preferred": {
+			Type:             schema.TypeBool,
+			Optional:         true,
+			Description:      "Whether to offer the IPv6-only preferred option (108) to clients that request it. Available in RouterOS starting from version 7.25.",
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		"lease_script": {
 			Type:        schema.TypeString,
 			Optional:    true,

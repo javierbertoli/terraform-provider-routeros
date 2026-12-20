@@ -14,6 +14,7 @@ func ResourceIpTFTPSettings() *schema.Resource {
 		MetaResourcePath: PropResourcePath("/ip/tftp/settings"),
 		MetaId:           PropId(Name),
 
+		KeyVrf: PropVrfRw,
 		"max_block_size": {
 			Type:     schema.TypeInt,
 			Optional: true,

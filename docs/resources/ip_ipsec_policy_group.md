@@ -18,6 +18,7 @@ resource "routeros_ip_ipsec_policy_group" "test" {
 ### Optional
 
 - `comment` (String)
+- `interface` (String) XFRM interface used by the policies of this group. Available in RouterOS starting from version 7.25.
 
 ### Read-Only
 

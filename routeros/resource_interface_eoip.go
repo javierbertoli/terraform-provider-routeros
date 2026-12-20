@@ -13,6 +13,7 @@ func ResourceInterfaceEoip() *schema.Resource {
 
 		KeyActualMtu:               PropActualMtuRo,
 		KeyArp:                     PropArpRw,
+		KeyArpAccept:               PropArpAcceptRw(),
 		KeyArpTimeout:              PropArpTimeoutRw,
 		KeyAllowFastPath:           PropAllowFastPathRw,
 		KeyClampTcpMss:             PropClampTcpMssRw,
