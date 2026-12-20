@@ -1,6 +1,7 @@
 package routeros
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -195,7 +196,11 @@ func testCheckResourceDestroy(resourcePath, resourceType string) resource.TestCh
 			switch testTransport {
 			case TransportAPI:
 				cmd := []string{resourcePath + "/print", "?" + idName + "=" + id}
-				res, err := cApi.RunArgs(cmd)
+				// Not RunArgs, which can lose the reply. See runCommand.
+				res, err := cApi.run(cmd)
+				if errors.Is(err, errApiTimeout) {
+					return err
+				}
 				if err != nil {
 					return nil
 				}
