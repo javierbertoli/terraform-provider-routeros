@@ -1,3 +1,9 @@
+## [1.100.1-devel.4](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.3...v1.100.1-devel.4) (2026-12-20)
+
+### Bug Fixes
+
+* skip writing back unchanged optional string attributes not set in config ([d318ac9](https://github.com/the-maldridge/terraform-provider-routeros/commit/d318ac9aca0d1960ba94c1b2582ed800a37148da))
+
 ## [1.100.1-devel.3](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.2...v1.100.1-devel.3) (2026-12-20)
 
 ### Bug Fixes
