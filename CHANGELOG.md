@@ -1,3 +1,9 @@
+## [1.100.1-devel.5](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.4...v1.100.1-devel.5) (2026-12-21)
+
+### Bug Fixes
+
+* **ip_ssh_server:** add password_authentication for RouterOS 7.21+ ([0aceda5](https://github.com/the-maldridge/terraform-provider-routeros/commit/0aceda5b4ef183addb984130ad56b54bd9b692fc))
+
 ## [1.100.1-devel.4](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.3...v1.100.1-devel.4) (2026-12-20)
 
 ### Bug Fixes
