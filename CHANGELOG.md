@@ -1,3 +1,9 @@
+## [1.100.1-devel.13](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.12...v1.100.1-devel.13) (2026-12-28)
+
+### Bug Fixes
+
+* accept blackhole routes without a gateway ([0a85157](https://github.com/the-maldridge/terraform-provider-routeros/commit/0a851570c41399b994da28986aa6d737f725441a))
+
 ## [1.100.1-devel.12](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.11...v1.100.1-devel.12) (2026-12-28)
 
 ### Bug Fixes
