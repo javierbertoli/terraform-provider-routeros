@@ -1,3 +1,10 @@
+## [1.100.1-devel.14](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.13...v1.100.1-devel.14) (2026-12-28)
+
+### Bug Fixes
+
+* **ip_hotspot_user_profile:** set the default of a field that is removed ([738cebd](https://github.com/the-maldridge/terraform-provider-routeros/commit/738cebd77f633f481ae669f768a8bd776b34dade))
+* **ip_hotspot_user_profile:** show the removal of parent_queue and queue_type ([fff40f2](https://github.com/the-maldridge/terraform-provider-routeros/commit/fff40f293ccd123979bfea7385a686e202f63a99))
+
 ## [1.100.1-devel.13](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.12...v1.100.1-devel.13) (2026-12-28)
 
 ### Bug Fixes
