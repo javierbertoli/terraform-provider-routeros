@@ -1,3 +1,9 @@
+## [1.100.1-devel.9](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.8...v1.100.1-devel.9) (2026-12-28)
+
+### Bug Fixes
+
+* import every settings resource with "." ([1569aff](https://github.com/the-maldridge/terraform-provider-routeros/commit/1569affe5f3dc1ac95dedef510ecd3951e5ca1ef))
+
 ## [1.100.1-devel.8](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.7...v1.100.1-devel.8) (2026-12-24)
 
 ### Bug Fixes
