@@ -1,3 +1,10 @@
+## [1.100.1-devel.10](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.9...v1.100.1-devel.10) (2026-12-28)
+
+### Bug Fixes
+
+* **ip_service:** accept reverse-proxy as a service name ([2981d4e](https://github.com/the-maldridge/terraform-provider-routeros/commit/2981d4eab3c383f7c428c379943945ea249947f8))
+* **ip_service:** identify a service by its .id ([26953ee](https://github.com/the-maldridge/terraform-provider-routeros/commit/26953eeeab6a284f7266cdf9ca1a3ae3f41af6b6))
+
 ## [1.100.1-devel.9](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.8...v1.100.1-devel.9) (2026-12-28)
 
 ### Bug Fixes
