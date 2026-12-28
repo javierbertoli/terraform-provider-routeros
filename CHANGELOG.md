@@ -1,3 +1,11 @@
+## [1.100.1-devel.15](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.14...v1.100.1-devel.15) (2026-12-28)
+
+### Bug Fixes
+
+* **firewall:** show a field that was cleared on the router ([8c96408](https://github.com/the-maldridge/terraform-provider-routeros/commit/8c964080f7fd1b0e608e1e1a5eeb62a89bcd8c98))
+* **firewall:** unset a number that is removed from the configuration ([25aab35](https://github.com/the-maldridge/terraform-provider-routeros/commit/25aab35e53e7f05d1b7df6c5e3057d22c2042438))
+* keep the order that place_before names ([84fce95](https://github.com/the-maldridge/terraform-provider-routeros/commit/84fce952def5b05d353199112d9bb8a0c950a9b6))
+
 ## [1.100.1-devel.14](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.13...v1.100.1-devel.14) (2026-12-28)
 
 ### Bug Fixes
