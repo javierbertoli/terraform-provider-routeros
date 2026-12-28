@@ -1,3 +1,9 @@
+## [1.100.1-devel.11](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.10...v1.100.1-devel.11) (2026-12-28)
+
+### Bug Fixes
+
+* **routing_bgp_instance:** take the number of paths for multipath ([0273c64](https://github.com/the-maldridge/terraform-provider-routeros/commit/0273c646fc995340938b2eb3829791d274718142))
+
 ## [1.100.1-devel.10](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.9...v1.100.1-devel.10) (2026-12-28)
 
 ### Bug Fixes
