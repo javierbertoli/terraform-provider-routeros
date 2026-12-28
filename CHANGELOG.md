@@ -1,3 +1,9 @@
+## [1.100.1-devel.12](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.11...v1.100.1-devel.12) (2026-12-28)
+
+### Bug Fixes
+
+* show hidden changes of log and mdns_repeat_ifaces ([f158eee](https://github.com/the-maldridge/terraform-provider-routeros/commit/f158eee776a067668a00b9b0f898aed9363d8d42)), closes [terraform-routeros/terraform-provider-routeros#915](https://github.com/terraform-routeros/terraform-provider-routeros/issues/915)
+
 ## [1.100.1-devel.11](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.10...v1.100.1-devel.11) (2026-12-28)
 
 ### Bug Fixes
