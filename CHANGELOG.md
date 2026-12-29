@@ -1,3 +1,9 @@
+## [1.100.1-devel.16](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.15...v1.100.1-devel.16) (2026-12-29)
+
+### Bug Fixes
+
+* **system_certificate:** apply trusted when importing a file ([fe4d497](https://github.com/the-maldridge/terraform-provider-routeros/commit/fe4d497687efe180df8f504edf3da07173c78c70))
+
 ## [1.100.1-devel.15](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.14...v1.100.1-devel.15) (2026-12-28)
 
 ### Bug Fixes
