@@ -1,3 +1,9 @@
+## [1.101.0-devel.1](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.16...v1.101.0-devel.1) (2026-12-29)
+
+### Features
+
+* add certificate trust_store and VLAN l3_hw_offloading ([68ac082](https://github.com/the-maldridge/terraform-provider-routeros/commit/68ac082cb54a607c4b6fd2892eeb5040a06716ae))
+
 ## [1.100.1-devel.16](https://github.com/the-maldridge/terraform-provider-routeros/compare/v1.100.1-devel.15...v1.100.1-devel.16) (2026-12-29)
 
 ### Bug Fixes
